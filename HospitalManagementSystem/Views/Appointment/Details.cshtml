@@ -1,0 +1,53 @@
+﻿@model HospitalManagementSystem.Models.Appointment
+
+@{
+    ViewBag.Title = "Appointment Details";
+}
+
+<h2>Appointment Details</h2>
+
+<div>
+    <h4>Appointment</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Patient.User.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Patient.User.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Doctor.User.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Doctor.User.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SlotDateTime)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SlotDateTime)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedAt)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CreatedAt)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.UpdatedAt)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.UpdatedAt)
+        </dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Back to List", "Index")
+</p>

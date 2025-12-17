@@ -1,0 +1,36 @@
+﻿@model IEnumerable<HospitalManagementSystem.Models.Schedule>
+
+@{
+    ViewBag.Title = "My Schedule";
+}
+
+<h2>My Schedule</h2>
+
+<p>
+    @Html.ActionLink("Add New Slot", "CreateSchedule", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DayOfWeek</td>
+                <td>@item.StartTime.ToString("hh:mm tt")</td>
+                <td>@item.EndTime.ToString("hh:mm tt")</td>
+                <td>
+                    @Html.ActionLink("Edit", "EditSchedule", new { id = item.ScheduleId }, new { @class = "btn btn-warning btn-sm" })
+                    @Html.ActionLink("Delete", "DeleteSchedule", new { id = item.ScheduleId }, new { @class = "btn btn-danger btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

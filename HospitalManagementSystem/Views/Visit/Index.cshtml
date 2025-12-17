@@ -1,0 +1,33 @@
+﻿@model IEnumerable<HospitalManagementSystem.Models.Visit>
+
+@{
+    ViewBag.Title = "My Visits";
+}
+
+<h2>My Visits</h2>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Appointment</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Patient.User.Name</td>
+                <td>@item.Appointment.SlotDateTime.ToString("g")</td>
+                <td>@item.CreatedAt.ToString("g")</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.VisitId }, new { @class = "btn btn-info btn-sm" })
+                    @Html.ActionLink("Edit", "Edit", new { id = item.VisitId }, new { @class = "btn btn-warning btn-sm" })
+                    @Html.ActionLink("Prescriptions", "Prescriptions", new { id = item.VisitId }, new { @class = "btn btn-primary btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

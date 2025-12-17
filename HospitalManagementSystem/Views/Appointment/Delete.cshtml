@@ -1,0 +1,48 @@
+﻿@model HospitalManagementSystem.Models.Appointment
+
+@{
+    ViewBag.Title = "Delete Appointment";
+}
+
+<h2>Are you sure you want to delete this appointment?</h2>
+
+<div>
+    <h4>Appointment</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Patient.User.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Patient.User.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Doctor.User.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Doctor.User.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SlotDateTime)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SlotDateTime)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

@@ -1,0 +1,20 @@
+﻿@model HospitalManagementSystem.Models.Patient
+
+@{
+    ViewBag.Title = "Patient Dashboard";
+}
+
+<h2>Welcome, @Model.User.Email</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Profile</h3>
+        <p><strong>National ID:</strong> @Model.NationalId</p>
+        <p><strong>Date of Birth:</strong> @Model.DOB.ToShortDateString()</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+        <p><strong>Emergency Contact:</strong> @Model.EmergencyContact</p>
+        <p>@Html.ActionLink("Edit Profile", "Edit", new { id = Model.PatientId }, new { @class = "btn btn-primary" })</p>
+    </div>
+</div>
+
